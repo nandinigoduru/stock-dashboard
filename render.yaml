@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: stock-dashboard-backend
+    env: python
+    rootDir: .
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: USE_LIVE
+        value: "false"
+  - type: static
+    name: stock-dashboard-frontend
+    env: static
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    publishPath: dist

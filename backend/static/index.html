@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Market Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Companies</h2>
+      <input id="search" placeholder="Search..." />
+      <ul id="company-list" class="list"></ul>
+    </aside>
+    <main class="main">
+      <header class="metrics">
+        <div><strong>Symbol:</strong> <span id="m-symbol">—</span></div>
+        <div><strong>Last Close:</strong> <span id="m-last">—</span></div>
+        <div><strong>52w High:</strong> <span id="m-high">—</span></div>
+        <div><strong>52w Low:</strong> <span id="m-low">—</span></div>
+        <div><strong>Avg Vol (60d):</strong> <span id="m-vol">—</span></div>
+        <div><strong>Next-Day (AI):</strong> <span id="m-pred">—</span></div>
+      </header>
+      <section class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+      </section>
+      <section class="controls">
+        <label><input type="checkbox" id="sma20" checked /> SMA 20</label>
+        <label><input type="checkbox" id="ema20" checked /> EMA 20</label>
+        <label><input type="checkbox" id="sma50" /> SMA 50</label>
+        <select id="range">
+          <option value="90">90d</option>
+          <option value="180">180d</option>
+          <option value="365" selected>1y</option>
+        </select>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
